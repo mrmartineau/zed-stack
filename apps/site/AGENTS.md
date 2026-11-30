@@ -6,7 +6,7 @@ An Astro 7 starter: static output, ZUI for styling, deployed to Cloudflare Worke
 
 Follow the `coding-standards` skill (`~/code/mrmartineau/agent-skills/skills/coding-standards/`). Where this file and the skill disagree, this file wins: it describes how this repo already works. Do not rename existing files or classes to match the skill unless asked.
 
-Known differences from the skill: PascalCase component files (`BaseLayout.astro`), and ZUI's Astro components instead of hand-written class names.
+File names are kebab-case, as the skill says (`base-layout.astro`). Use ZUI's Astro components, not hand-written `zui-` class names.
 
 ## Development
 
@@ -18,9 +18,9 @@ Known differences from the skill: PascalCase component files (`BaseLayout.astro`
 ## Conventions
 
 - Site name, description, contact email, page paths (`routes`) and nav links live in `src/site.ts`. Read them from there; do not hard-code them.
-- Every page wraps itself in `src/layouts/BaseLayout.astro`. Pass `title` (the layout appends the site name) and `description`.
+- Every page wraps itself in `src/layouts/base-layout.astro`. Pass `title` (the layout appends the site name) and `description`.
 - Use ZUI's Astro components (`@mrmartineau/zui/astro`), design tokens and utility classes. Do not write raw `zui-` class markup or hard-coded colours and spacing. Theme overrides go in `src/styles/global.css`.
-- Put every style in a cascade layer: a component's `<style>` block uses `@layer components { … }`. The layer order is inline at the top of the `<head>` in `BaseLayout.astro`, because Astro puts a page's own styles before the shared stylesheet. Do not move it into `global.css`.
+- Put every style in a cascade layer: a component's `<style>` block uses `@layer components { … }`. The layer order is inline at the top of the `<head>` in `base-layout.astro`, because Astro puts a page's own styles before the shared stylesheet. Do not move it into `global.css`.
 - Vite+ supplies Vite: `vite` resolves to `@voidzero-dev/vite-plus-core` through the pnpm catalog in the root `pnpm-workspace.yaml`. When you bump `vite-plus` there, bump the `vite-plus-core` version on the `vite:` line to the same number, or the dev server crashes on a missing native binding.
 
 ## Deployment

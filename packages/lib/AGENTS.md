@@ -40,7 +40,7 @@ To add a page, create `apps/docs/src/pages/<section>/<slug>.mdx`:
 
 ```mdx
 ---
-layout: ../../layouts/Layout.astro
+layout: ../../layouts/layout.astro
 title: My page
 description: One-line summary shown under the heading.
 order: 2
@@ -67,7 +67,7 @@ A new top-level folder under `src/pages/` becomes a new sidebar section. Useful 
 ### Site chrome
 
 - `apps/docs/src/site.config.ts`: title, description, version badge, social links, theme switcher. Update `version` when the package version changes.
-- `apps/docs/src/layouts/Layout.astro`: a thin wrapper over the theme's `DocsLayout`. The `import.meta.glob` calls must stay in this file, so paths resolve against this project's `src/pages`. It also sets the cascade layer order inline in the `<head>`. Astro puts a page's own styles before the theme's stylesheet, so the order cannot live in a CSS file. Put page and component styles in `@layer components { … }`.
+- `apps/docs/src/layouts/layout.astro`: a thin wrapper over the theme's `DocsLayout`. The `import.meta.glob` calls must stay in this file, so paths resolve against this project's `src/pages`. It also sets the cascade layer order inline in the `<head>`. Astro puts a page's own styles before the theme's stylesheet, so the order cannot live in a CSS file. Put page and component styles in `@layer components { … }`.
 - `apps/docs/src/pages/index.astro`: landing page (hero + section card grids).
 - `apps/docs/astro.config.mjs`: Cloudflare adapter (`output: 'static'`), MDX, Shiki code themes.
 

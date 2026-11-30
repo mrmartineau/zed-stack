@@ -7,7 +7,7 @@
  * styles (body font, margins, box-sizing) that ZUI already provides.
  *
  * Every rule goes in a layer. The order is `zui, base, components,
- * utilities`, set inline at the top of the <head> in BaseLayout.astro so it
+ * utilities`, set inline at the top of the <head> in base-layout.astro so it
  * loads first: a later layer wins, so `components` beats ZUI without
  * !important. Rules outside any layer beat every layer, so do not leave any.
  */

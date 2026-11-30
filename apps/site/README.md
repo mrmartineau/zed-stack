@@ -17,10 +17,10 @@ An opinionated [Astro](https://astro.build) starter, ready to deploy to Cloudfla
 ├── public/                 # Static assets, copied verbatim
 ├── src/
 │   ├── components/
-│   │   ├── Masthead.astro  # Site header with navigation
-│   │   └── Footer.astro    # Copyright + current year
+│   │   ├── masthead.astro  # Site header with navigation
+│   │   └── footer.astro    # Copyright + current year
 │   ├── layouts/
-│   │   └── BaseLayout.astro # Wraps every page; ZUI CSS, head slot, masthead, footer
+│   │   └── base-layout.astro # Wraps every page; ZUI CSS, head slot, masthead, footer
 │   ├── pages/              # Routes map to files in this directory
 │   │   ├── index.astro
 │   │   ├── about.astro     # Placeholder content to replace
@@ -45,7 +45,7 @@ Every page wraps itself in `BaseLayout`, which pulls in the ZUI stylesheet and r
 
 ```astro
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'
+import BaseLayout from '../layouts/base-layout.astro'
 ---
 
 <BaseLayout title="Page title" description="Optional meta description">
