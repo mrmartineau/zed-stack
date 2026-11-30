@@ -44,7 +44,7 @@ jobs:
           if [ "$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json isCrossRepository -q .isCrossRepository)" != "false" ]; then
             echo "PR #$PR_NUMBER is from a fork or does not exist." && exit 1
           fi
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.pr_number != 0 && github.event_name == 'workflow_dispatch' && format('refs/pull/{0}/head', inputs.pr_number) || '' }}
       - uses: pnpm/action-setup@v6
