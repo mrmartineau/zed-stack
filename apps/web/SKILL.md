@@ -81,7 +81,7 @@ For a feature with multiple handlers, mirror `src/worker/profile.ts` — export 
 
 ## Recipe — add or modify a DB table
 
-Full guide: [`docs/DATABASE.md`](./docs/DATABASE.md). Skim it before non-trivial schema work — it covers safe vs. destructive migrations, renames, hand-editing SQL.
+Full guide: [`docs/web/database.md`](../../docs/web/database.md). Skim it before non-trivial schema work — it covers safe vs. destructive migrations, renames, hand-editing SQL.
 
 Add a table:
 

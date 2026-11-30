@@ -13,7 +13,7 @@ Made on 2026-11-30.
 - **One repo per project, many apps.** `apps/web`, `apps/site`, `apps/docs`, `apps/ios` and `packages/lib`. A project made from ZStack has the same layout, without the apps it does not use.
 - **The API lives in the `apps/web` Worker.** The iOS app calls it. A separate API Worker comes only when a project needs one.
 - **The rename script lives here**, next to the templates (`scripts/new-project.mjs`). Zero runs it. The names to replace cannot drift from the templates, which happened with the iOS rename in Zero.
-- **Plan and checklist live in `docs/`** in every project (`docs/plan.md`, `docs/checklist.md`). The new-project versions are in `scripts/templates/`.
+- **All docs live in the root `docs/` folder.** One plan for the whole project (`docs/plan.md`), with a section for each app, and one checklist (`docs/checklist.md`). Docs for one app go in `docs/<app>/`, such as `docs/web/setup.md`. An app's section moves to `docs/<app>/plan.md` only when it grows past about a page. The new-project plan and checklist come from `scripts/templates/`.
 - **Vite+ in every app** for format, lint, type check and tests. Single quotes, no semicolons, as in the old web starter. Biome and Bun test are gone.
 - **Fresh copy**, without the git history of the four old repos. They stay as they are until Zero uses this repo.
 

@@ -111,7 +111,7 @@ app.get('/widgets', listWidgets)
 
 ### Add or modify a database table
 
-Full guide: [`docs/DATABASE.md`](./docs/DATABASE.md). Cliff notes:
+Full guide: [`docs/web/database.md`](../../docs/web/database.md). Cliff notes:
 
 1. Edit `db/schema.ts`. Match existing patterns — alphabetical fields, snake_case column names, explicit `references(..., { onDelete: ... })` on FKs, indexes/checks declared in the third arg of `pgTable`.
 2. Run `pnpm run db:generate`. Inspect the new SQL in `drizzle/` — if you see a `DROP`, `ALTER ... DROP COLUMN`, or rename you didn't intend, **stop and ask the user**. drizzle-kit treats column renames as drop+create unless you tell it otherwise.

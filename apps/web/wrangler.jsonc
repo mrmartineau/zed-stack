@@ -22,7 +22,7 @@
   /**
    * Hyperdrive
    * Setup guide (Neon): https://neon.com/docs/guides/cloudflare-workers
-   * Create the config: see "Create the Hyperdrive config" in docs/SETUP.md.
+   * Create the config: see "Create the Hyperdrive config" in docs/web/setup.md (at the repo root).
    * Then replace the `id` below with the returned Hyperdrive id.
    */
   "hyperdrive": [

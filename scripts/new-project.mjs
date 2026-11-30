@@ -142,7 +142,10 @@ export const createProject = ({ name, apps, dest, brief = '', install = true }) 
   const project = names(name)
   const dropped = Object.keys(APPS).filter((app) => !apps.includes(app))
   const droppedPaths = new Set(dropped.map((app) => APPS[app]))
-  for (const app of dropped) droppedPaths.add(`.github/workflows/${app}.yml`)
+  for (const app of dropped) {
+    droppedPaths.add(`.github/workflows/${app}.yml`)
+    droppedPaths.add(`docs/${app}`)
+  }
   if (!apps.some((app) => CLOUDFLARE_APPS.includes(app))) {
     droppedPaths.add('.github/workflows/cloudflare.yml')
   }

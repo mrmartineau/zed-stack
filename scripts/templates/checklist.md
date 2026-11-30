@@ -1,6 +1,6 @@
 # Zed Stack: checklist
 
-The setup steps for this project, then the steps in [plan.md](plan.md), in order. Agents: read "Plan and checklist" in `AGENTS.md` before you start.
+The setup steps for this project, then the steps in [plan.md](plan.md), in order. Agents: read "Docs, plan and checklist" in `AGENTS.md` before you start.
 
 ## Start
 

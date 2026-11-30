@@ -1,5 +1,7 @@
 # Architecture
 
+This guide is for the web app. Its paths (`src/`, `db/`, `wrangler.jsonc`) and commands are inside `apps/web`.
+
 How the pieces fit together.
 
 ## Request lifecycle

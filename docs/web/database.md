@@ -1,12 +1,14 @@
 # Database guide
 
+This guide is for the web app. Its paths (`src/`, `db/`, `wrangler.jsonc`) and commands are inside `apps/web`.
+
 How to add, modify, and work with database tables in this repo.
 
 - **ORM**: [Drizzle](https://orm.drizzle.team/)
 - **Driver**: `pg` (node-postgres), through Cloudflare Hyperdrive in the Worker
 - **Migration tool**: [drizzle-kit](https://orm.drizzle.team/docs/kit-overview)
-- **Single source of truth**: [`db/schema.ts`](../db/schema.ts)
-- **Generated SQL**: [`drizzle/`](../drizzle/) — committed, never hand-edited
+- **Single source of truth**: [`db/schema.ts`](../../apps/web/db/schema.ts)
+- **Generated SQL**: [`drizzle/`](../../apps/web/drizzle/) — committed, never hand-edited
 
 ## Mental model
 
@@ -180,7 +182,7 @@ Neon: drop and recreate the branch (or use a new database) via the Neon console,
 
 The driver is plain `pg`, so any Postgres works (Neon, Supabase, RDS, local Docker):
 
-1. Create a Hyperdrive config for the new connection string, as in [SETUP.md](./SETUP.md#create-the-hyperdrive-config). Do not type the string into the command itself: it would stay in your shell history.
+1. Create a Hyperdrive config for the new connection string, as in [setup.md](./setup.md#create-the-hyperdrive-config). Do not type the string into the command itself: it would stay in your shell history.
 2. Put the returned `id` in the `hyperdrive` block of `wrangler.jsonc`.
 3. Set the same string as `DATABASE_URL` and `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` in `.env`.
 

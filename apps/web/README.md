@@ -267,7 +267,7 @@ Add new routes in `hono.ts`. Use `requireRequestContext(c)` inside handlers need
 
 ## Database
 
-Drizzle ORM with the `pg` driver. In the Worker, `pg` connects through [Cloudflare Hyperdrive](https://developers.cloudflare.com/hyperdrive/), which pools connections near the database. `dbMiddleware` opens one connection per request and closes it after the response. Full guide in [`docs/DATABASE.md`](./docs/DATABASE.md): conventions, safe vs. destructive migrations, hand-editing SQL, switching providers, prod migrations.
+Drizzle ORM with the `pg` driver. In the Worker, `pg` connects through [Cloudflare Hyperdrive](https://developers.cloudflare.com/hyperdrive/), which pools connections near the database. `dbMiddleware` opens one connection per request and closes it after the response. Full guide in [`docs/web/database.md`](../../docs/web/database.md): conventions, safe vs. destructive migrations, hand-editing SQL, switching providers, prod migrations.
 
 ### Editing schema
 

@@ -1,5 +1,7 @@
 # Setup Guide
 
+This guide is for the web app. Its paths (`src/`, `db/`, `wrangler.jsonc`) and commands are inside `apps/web`.
+
 Step-by-step setup for a fresh Zed Stack project. ~10 minutes.
 
 ## 1. Clone & install

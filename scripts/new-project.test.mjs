@@ -41,6 +41,9 @@ test('web and site: renames Workers and drops the other apps', () => {
     expect(existsSync(join(dest, gone)), gone).toBe(false)
   }
   expect(existsSync(join(dest, '.github/workflows/cloudflare.yml'))).toBe(true)
+  expect(existsSync(join(dest, 'docs/web/setup.md'))).toBe(true)
+  expect(read(dest, 'docs/plan.md')).toMatch(/## Web app/)
+  expect(read(dest, 'docs/plan.md')).not.toMatch(/## iOS app/)
   expect(read(dest, 'docs/checklist.md')).toMatch(/^# Plant Tracker: checklist/)
   expect(read(dest, 'docs/checklist.md')).not.toMatch(/apps\/ios/)
   expect(read(dest, 'docs/plan.md')).toMatch(/^# Plant Tracker: project plan/)
@@ -56,6 +59,7 @@ test('ios: renames the Xcode project and drops the Cloudflare workflow', () => {
   expect(read(dest, 'apps/ios/fastlane/Appfile')).toMatch(/wtf\.zander\.PlantTracker/)
   expect(existsSync(join(dest, '.github/workflows/cloudflare.yml'))).toBe(false)
   expect(read(dest, 'docs/plan.md')).toContain('No brief yet.')
+  expect(existsSync(join(dest, 'docs/web'))).toBe(false)
 })
 
 test('refuses bad input', () => {

@@ -23,6 +23,7 @@ When you change zed-stack:
 - Each app's deploy workflow is `.github/workflows/<app>.yml`. The script deletes it when the app is not picked.
 - A new value that each project must change (an ID, a URL, a name): make the script change it, add a test in `scripts/new-project.test.mjs`, and add an item to `scripts/templates/checklist.md` that checks it.
 - A new project's `docs/plan.md` and `docs/checklist.md` come from `scripts/templates/`. The `docs/plan.md` and `docs/checklist.md` in this repo are ZStack's own. The script never copies them.
+- Docs for one app go in `docs/<app>/`. The script deletes that folder when the app is not picked.
 - After you change the script, run `pnpm test:template`.
 
 <!-- template-only:end -->
@@ -55,12 +56,14 @@ When you change zed-stack:
 
 <!-- /app:lib -->
 
-## Plan and checklist
+## Docs, plan and checklist
 
-Every project keeps its plan and checklist in `docs/`.
+All docs live in the root `docs/` folder, not inside the apps. A project is one product, even when it has a web app, an iOS app and a site.
 
-- `docs/plan.md` says what the project is and how it gets built: the brief, a summary, the milestones, and the risks and open questions.
+- `docs/plan.md` is the one plan for the whole project: the brief, a summary, how the apps fit together, a section for each app, the milestones, and the risks and open questions.
 - `docs/checklist.md` lists the steps: first the setup, then the steps for each milestone in the plan, in order.
+- `docs/<app>/` holds the docs for one app, named after its folder: `docs/web/`, `docs/ios/`. For example, `docs/web/setup.md`.
+- When an app's section in the plan grows longer than about a page, move it to `docs/<app>/plan.md` and leave a link in its place. The milestones stay in `docs/plan.md`.
 
 How to use them:
 
