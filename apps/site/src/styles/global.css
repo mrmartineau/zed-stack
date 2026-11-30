@@ -1,0 +1,49 @@
+/*
+ * Global stylesheet — the single CSS entry point, imported by BaseLayout.
+ *
+ * ZUI owns the reset, base layer, components, and utilities via its
+ * cascade layers: @layer zui.reset, zui.base, zui.components, zui.utilities.
+ * Customise by overriding its design tokens below — don't re-declare base
+ * styles (body font, margins, box-sizing) that ZUI already provides.
+ *
+ * Every rule goes in a layer. The order is `zui, base, components,
+ * utilities`, set inline at the top of the <head> in BaseLayout.astro so it
+ * loads first: a later layer wins, so `components` beats ZUI without
+ * !important. Rules outside any layer beat every layer, so do not leave any.
+ */
+
+@import '@mrmartineau/zui/css';
+
+/*
+ * Theme — override ZUI design tokens here.
+ * Use light-dark() for values that differ between themes, and
+ * oklch(from …) relative colour syntax to derive tints and shades.
+ */
+@layer base {
+  :root {
+    /* Widest the masthead, main content and footer get. */
+    --site-max-inline-size: 65rem;
+
+    /* --font-body: 'Inter', var(--font-stack-sans); */
+    /* --color-theme: oklch(0.6 0.2 250); */
+    /* --color-accent: oklch(0.7 0.15 160); */
+    /* --radius-scale: 1; */
+  }
+}
+
+/*
+ * Component overrides: set a component's custom properties, not raw CSS
+ * properties. For every card on the site, set them on :root, next to the
+ * tokens above:
+ *
+ *   :root { --zui-card-radius: var(--radius-sm); }
+ *
+ * For some cards only, set them on a wrapper class in @layer components.
+ * Do not set them on the bare .zui-card class: that also overrides the
+ * card's shape variants.
+ */
+
+/*
+ * Global styles — site-wide rules ZUI doesn't cover (list styles, base
+ * font-size tweaks, etc.). Put them in @layer base.
+ */

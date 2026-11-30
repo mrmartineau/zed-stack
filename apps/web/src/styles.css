@@ -1,0 +1,54 @@
+/*
+ * Global stylesheet, imported first in main.tsx.
+ *
+ * ZUI owns the reset, base layer, components and utilities, in its own
+ * zui.* layers. Change how it looks through its tokens, not by re-declaring
+ * base styles. The layer order below must load first: a later layer wins,
+ * so `components` beats ZUI without !important. Rules outside any layer
+ * beat every layer, so do not leave any.
+ *
+ * Only classes that many components use live here. A class that one
+ * component uses goes in a stylesheet next to it.
+ */
+
+@layer zui, base, components, utilities;
+
+@import '@mrmartineau/zui/css';
+@import '@fontsource-variable/inter' layer(base);
+
+@layer base {
+  :root {
+    --font-body: 'Inter Variable', var(--font-stack-sans);
+  }
+}
+
+@layer components {
+  /* The centred column that every sign-in, sign-up and password page uses. */
+  .authPage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 100svh;
+    padding: var(--space-lg);
+  }
+
+  .authPage-inner {
+    inline-size: 100%;
+    max-inline-size: 24rem;
+  }
+
+  /* The "Already have an account?" line under an auth form. */
+  .authPage-note {
+    font-size: var(--step--1);
+    text-align: center;
+  }
+
+  /* The placeholder home page header. */
+  .homeHeader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+  }
+}

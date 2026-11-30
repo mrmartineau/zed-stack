@@ -1,0 +1,52 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/docs/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/docs.yml
+      - .github/workflows/cloudflare.yml
+  pull_request:
+    paths:
+      - apps/docs/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/docs.yml
+      - .github/workflows/cloudflare.yml
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Upload a preview for this PR number. Leave empty to deploy to production.'
+        type: number
+        required: false
+      skip_package_age:
+        description: 'Bypass Aikido safe-chain minimum package age check'
+        type: boolean
+        default: false
+      skip_safe_chain:
+        description: 'Install without Aikido safe-chain (only when its service is down)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: docs-${{ github.event.pull_request.number || inputs.pr_number || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  cloudflare:
+    # Fork PRs get no secrets, so skip them.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    uses: ./.github/workflows/cloudflare.yml
+    secrets: inherit
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
+    with:
+      app: docs
+      pr_number: ${{ github.event.pull_request.number || inputs.pr_number || 0 }}
+      skip_package_age: ${{ inputs.skip_package_age || false }}
+      skip_safe_chain: ${{ inputs.skip_safe_chain || false }}

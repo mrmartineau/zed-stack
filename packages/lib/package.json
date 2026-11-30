@@ -1,0 +1,61 @@
+{
+  "name": "@mrmartineau/zed-stack",
+  "version": "0.0.0",
+  "description": "Starter template for modern TypeScript npm packages.",
+  "homepage": "https://github.com/mrmartineau/zed-stack",
+  "bugs": {
+    "url": "https://github.com/mrmartineau/zed-stack/issues"
+  },
+  "license": "ISC",
+  "author": {
+    "name": "Zander Martineau",
+    "email": "zander@zander.wtf",
+    "url": "https://zander.wtf"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrmartineau/zed-stack.git",
+    "directory": "packages/lib"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts --format cjs,esm --target es2020 --dts --sourcemap --clean",
+    "dev": "tsdown src/index.ts --format cjs,esm --target es2020 --dts --sourcemap --watch",
+    "release": "semantic-release",
+    "test": "vp test"
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/github": "^11.0.0",
+    "@types/node": "^25.4.0",
+    "semantic-release": "^25.0.3",
+    "tsdown": "^0.21.2",
+    "typescript": "^5.9.3",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

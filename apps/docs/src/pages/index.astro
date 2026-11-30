@@ -1,0 +1,63 @@
+---
+import { Button } from '@mrmartineau/zui/astro'
+import SectionCards from '../components/SectionCards.astro'
+import Layout from '../layouts/Layout.astro'
+import { site } from '../site.config'
+---
+
+<Layout>
+	<section class="hero">
+		<h1 class="hero-title">{site.title}</h1>
+		<p class="hero-subtitle">{site.description}</p>
+		<div class="hero-actions">
+			<Button href="/guides">Get started</Button>
+			<Button href="/components" variant="outline">Browse components</Button>
+		</div>
+	</section>
+
+	<section class="landingSection flow">
+		<h2>Guides</h2>
+		<SectionCards section="guides" />
+	</section>
+
+	<section class="landingSection flow">
+		<h2>Components</h2>
+		<SectionCards section="components" />
+	</section>
+</Layout>
+
+<style>
+	@layer components {
+		.hero {
+			max-inline-size: 40rem;
+			padding-block: var(--space-lg);
+		}
+
+		.hero-title {
+			margin-block: var(--space-sm) var(--space-md);
+			font-size: var(--step-5);
+			font-weight: var(--font-weight-bold);
+			line-height: var(--line-height-xs);
+			letter-spacing: -0.025em;
+			color: var(--color-text);
+		}
+
+		.hero-subtitle {
+			max-inline-size: 50ch;
+			font-size: var(--step-1);
+			line-height: var(--line-height-md);
+			color: var(--color-muted);
+		}
+
+		.hero-actions {
+			display: flex;
+			gap: var(--space-xs);
+			margin-block-start: var(--space-lg);
+		}
+
+		.landingSection {
+			padding-block: var(--space-lg);
+			border-block-start: 1px var(--border-style) var(--color-border);
+		}
+	}
+</style>

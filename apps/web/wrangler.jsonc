@@ -1,0 +1,87 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  /**
+   * Bindings
+   * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
+   * databases, object storage, AI inference, real-time communication and more.
+   * https://developers.cloudflare.com/workers/runtime-apis/bindings/
+   */
+  "ai": {
+    "binding": "AI",
+  },
+  "assets": {
+    "not_found_handling": "single-page-application",
+  },
+  "compatibility_date": "2026-03-12",
+  "compatibility_flags": ["nodejs_compat"],
+  /**
+   * Hyperdrive
+   * Setup guide (Neon): https://neon.com/docs/guides/cloudflare-workers
+   * Create the config: see "Create the Hyperdrive config" in docs/SETUP.md.
+   * Then replace the `id` below with the returned Hyperdrive id.
+   */
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "61cb2d007c58420cad7f37a907240d32",
+    },
+  ],
+  "main": "src/worker/index.ts",
+  "name": "zed-stack",
+  "observability": {
+    "enabled": true,
+  },
+
+  /**
+   * Smart Placement
+   * Docs: https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
+   */
+  "placement": { "mode": "smart" },
+
+  /**
+   * Rate limiting
+   * Best-effort limit on POSTs to /api/auth/* (sign-in, sign-up, password
+   * reset): about 10 a minute per IP, counted per Cloudflare location. It is
+   * not one global count, and it can let a few extra requests through. It
+   * slows password guessing and reset-email spam; it is not a hard cap.
+   * namespace_id is any number, unique within your Cloudflare account.
+   * https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+   */
+  "ratelimits": [
+    {
+      "name": "AUTH_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 },
+    },
+  ],
+  "vars": {
+    /** Public base URL for better-auth. Set per-environment. */
+    "BETTER_AUTH_URL": "https://zed-stack.localhost",
+  },
+  /**
+   * Environment Variables
+   * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
+   */
+  // "vars": { "MY_VARIABLE": "production_value" },
+  /**
+   * Note: Use secrets to store sensitive data.
+   * https://developers.cloudflare.com/workers/configuration/secrets/
+   */
+
+  /**
+   * Static Assets
+   * https://developers.cloudflare.com/workers/static-assets/binding/
+   */
+  // "assets": { "directory": "./public/", "binding": "ASSETS" },
+
+  /**
+   * Service Bindings (communicate between multiple Workers)
+   * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
+   */
+  // "services": [{ "binding": "MY_SERVICE", "service": "my-service" }]
+}

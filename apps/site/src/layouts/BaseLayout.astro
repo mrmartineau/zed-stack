@@ -1,0 +1,55 @@
+---
+import '../styles/global.css'
+import Footer from '../components/Footer.astro'
+import Masthead from '../components/Masthead.astro'
+import { site } from '../site'
+
+interface Props {
+	title?: string
+	description?: string
+}
+
+const { title, description = site.description } = Astro.props
+const fullTitle = title ? `${title} · ${site.name}` : site.name
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<!-- The layer order must be the first CSS on the page. Astro puts a page's own
+		styles before the shared stylesheet, so it cannot live in global.css. -->
+		<style is:inline>@layer zui, base, components, utilities;</style>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<slot name="head" />
+	</head>
+	<body class="baseLayout">
+		<Masthead />
+		<main id="main" class="baseLayout-main">
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	@layer components {
+		.baseLayout {
+			display: flex;
+			flex-direction: column;
+			min-block-size: 100dvh;
+		}
+
+		.baseLayout-main {
+			flex: 1;
+			inline-size: 100%;
+			max-inline-size: var(--site-max-inline-size);
+			margin-inline: auto;
+			padding: var(--space-md) var(--space-sm-md);
+		}
+	}
+</style>

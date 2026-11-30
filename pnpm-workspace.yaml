@@ -1,0 +1,28 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  esbuild: true
+  # sharp works via prebuilt @img/* binaries; its install script false-fails
+  # on this machine, so don't run it.
+  sharp: false
+  workerd: true
+# One version for each dependency that more than one app uses.
+catalog:
+  '@astrojs/cloudflare': ^14.3.3
+  '@mrmartineau/kit': ^1.0.0
+  '@mrmartineau/zui': ^1.8.0
+  astro: ^7.3.5
+  # Vite+ supplies Vite. When you bump vite-plus, bump vite-plus-core on the
+  # vite line to the same number, or the dev server crashes on a missing
+  # native binding.
+  vite: npm:@voidzero-dev/vite-plus-core@1.0.0
+  vite-plus: 1.0.0
+  wrangler: ^4.157.0
+overrides:
+  vite: 'catalog:'
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: '*'

@@ -1,0 +1,27 @@
+{
+  "name": "site",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "portless run astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "deploy": "pnpm build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "catalog:",
+    "@mrmartineau/kit": "catalog:",
+    "@mrmartineau/zui": "catalog:",
+    "astro": "catalog:"
+  },
+  "devDependencies": {
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "wrangler": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "portless": "zed-stack-site"
+}
