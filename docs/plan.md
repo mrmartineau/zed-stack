@@ -48,6 +48,7 @@ Nothing points at the four old repos any more.
 - `pnpm install` shows peer dependency warnings (`pnpm peers check`).
 - semantic-release reads every commit in the repo, so a `feat:` commit in another app also makes a new version of `packages/lib`.
 - An API-only Worker template, for an iOS app that needs a backend but has no web app.
+- One domain for `apps/web` and `apps/site`: the web Worker gets every request, keeps the app paths and `/api`, and sends the rest to the site through a `SITE` service binding. Both then share the sign-in cookie. `zed-monorepo-starter` has a working version (`apps/web/src/worker/index.ts` and its README).
 - `apps/site` is static. A site that needs server code must switch to `output: 'server'` and add `main` to `wrangler.jsonc`.
 
 ## Risks and open questions
@@ -55,3 +56,4 @@ Nothing points at the four old repos any more.
 - The workflows have not run on GitHub yet. The first real run may show problems, mostly in `cloudflare.yml` (wrangler in a pnpm workspace, the preview comment).
 - If zed-stack is a private repo, Zero's `FACTORY_GH_PAT` must be able to read it.
 - Open: archive the four old repos, or keep them as GitHub template repos? Ask Zander.
+- `zed-monorepo-starter` (private, October 2026) was an earlier try at this monorepo. Zero's open PR #1 builds from it. M2 moves that PR to ZStack, and M3 archives the old repo.

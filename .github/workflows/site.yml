@@ -37,8 +37,12 @@ concurrency:
 
 jobs:
   cloudflare:
-    # Fork PRs get no secrets, so skip them.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # Fork PRs and Dependabot PRs get no secrets, so skip their previews.
+    # CI still checks, builds and tests them.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]')
     uses: ./.github/workflows/cloudflare.yml
     secrets: inherit
     permissions:

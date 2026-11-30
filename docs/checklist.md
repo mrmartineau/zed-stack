@@ -30,6 +30,7 @@ The steps in [plan.md](plan.md), in order. Tick each one when it is done.
 ## M3 · Retire the old starters
 
 - [ ] Decide: archive the four old repos, or keep them as template repos. Waiting for the user
+- [ ] Archive `zed-monorepo-starter`, after M2 and after the one-domain code is copied or added to the backlog. Waiting for the user
 - [ ] `agent-skills/skills/ios-apps/SKILL.md`: start new apps from ZStack, not `zed-ios-app-starter`
 - [ ] `agent-skills/skills/coding-standards/references/astro.md`: replace the `zed-astro-starter` reference, and drop "the starter uses PascalCase component files". ZStack uses kebab-case now
 - [ ] `agent-skills/skills/review-code/references/missed-findings.md`: check its reference to an old starter
